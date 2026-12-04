@@ -32,3 +32,4 @@ EOF
 git add .
 git commit -m "feat: initialize gemini.google.com mirror architecture"
 git push -u origin main
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
