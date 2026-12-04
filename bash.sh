@@ -1,0 +1,1 @@
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
