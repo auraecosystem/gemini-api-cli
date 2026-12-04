@@ -1,0 +1,27 @@
+apiVersion: aura.ecosystem/v1
+kind: MirrorManifest
+metadata:
+  name: gemini-web-mirror
+  repository: https://github.com/auraecosystem/gemini.google.com.git
+  version: 0.1.0
+spec:
+  runtime:
+    primaryProvider: google-genai
+    defaultModel: gemini-2.5-pro
+    fastModel: gemini-2.5-flash
+    localFallbackEndpoint: http://localhost:11434/v1
+  capabilities:
+    streaming: true
+    codeExecutionSandbox: true
+    canvasArtifacts: true
+    multimodalInput:
+      - image/png
+      - image/jpeg
+      - application/pdf
+  tools:
+    - id: web-search
+      enabled: true
+    - id: file-generator
+      enabled: true
+    - id: canvas-preview
+      enabled: true
