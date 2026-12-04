@@ -7,3 +7,28 @@ npx skills add google-gemini/gemini-skills --skill <skill-name> --global
 
 # Or install with Context7
 npx ctx7 skills install /google-gemini/gemini-skills <skill-name>
+git clone https://github.com/auraecosystem/gemini.google.com.git
+cd gemini.google.com
+
+mkdir -p .github/workflows schemas src/client src/orchestrator/tools src/config scripts
+
+# Create .gitignore
+cat << 'EOF' > .gitignore
+.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.DS_Store
+EOF
+
+# Create .env.example
+cat << 'EOF' > .env.example
+GEMINI_API_KEY=your_api_key_here
+LOCAL_LLM_URL=http://localhost:11434/v1
+PORT=8080
+EOF
+
+git add .
+git commit -m "feat: initialize gemini.google.com mirror architecture"
+git push -u origin main
