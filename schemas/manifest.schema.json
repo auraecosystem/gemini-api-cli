@@ -1,0 +1,35 @@
+{
+  "$schema": "[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)",
+  "title": "Aura Gemini Mirror Manifest",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "aura.ecosystem/v1" },
+    "kind": { "const": "MirrorManifest" },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "repository", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "repository": { "type": "string", "format": "uri" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["runtime", "capabilities"],
+      "properties": {
+        "runtime": {
+          "type": "object",
+          "required": ["primaryProvider", "defaultModel"],
+          "properties": {
+            "primaryProvider": { "enum": ["google-genai", "local"] },
+            "defaultModel": { "type": "string" },
+            "fastModel": { "type": "string" },
+            "localFallbackEndpoint": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+  }
+}
