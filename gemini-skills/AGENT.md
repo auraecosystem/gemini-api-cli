@@ -3,7 +3,7 @@
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 
-# Gemini 2.5 Flash-Lite
+# Gemini 2.5 Flash-Lite 
 
 {% callout type="note" %}
   To ensure reliable performance for everyone, we are limiting access to the 2.5
