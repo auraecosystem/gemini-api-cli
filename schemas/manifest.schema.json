@@ -1,19 +1,20 @@
 {
-  "$schema": "[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)",
-  "title": "Aura Gemini Mirror Manifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aura Model Workspace Manifest",
   "type": "object",
   "required": ["apiVersion", "kind", "metadata", "spec"],
   "properties": {
-    "apiVersion": { "const": "aura.ecosystem/v1" },
-    "kind": { "const": "MirrorManifest" },
+    "apiVersion": {"const": "aura.ecosystem/v1"},
+    "kind": {"const": "MirrorManifest"},
     "metadata": {
       "type": "object",
       "required": ["name", "repository", "version"],
       "properties": {
-        "name": { "type": "string" },
-        "repository": { "type": "string", "format": "uri" },
-        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
-      }
+        "name": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "format": "uri"},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"}
+      },
+      "additionalProperties": false
     },
     "spec": {
       "type": "object",
@@ -23,13 +24,42 @@
           "type": "object",
           "required": ["primaryProvider", "defaultModel"],
           "properties": {
-            "primaryProvider": { "enum": ["google-genai", "local"] },
-            "defaultModel": { "type": "string" },
-            "fastModel": { "type": "string" },
-            "localFallbackEndpoint": { "type": "string", "format": "uri" }
+            "primaryProvider": {"enum": ["google-genai", "local"]},
+            "defaultModel": {"type": "string", "minLength": 1},
+            "fastModel": {"type": "string"},
+            "localFallbackEndpoint": {"type": "string", "format": "uri"}
+          },
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "object",
+          "required": ["streaming", "canvasArtifacts"],
+          "properties": {
+            "streaming": {"type": "boolean"},
+            "codeExecutionSandbox": {"type": "boolean"},
+            "canvasArtifacts": {"type": "boolean"},
+            "multimodalInput": {
+              "type": "array",
+              "items": {"enum": ["image/png", "image/jpeg", "image/webp", "image/gif", "application/pdf"]}
+            }
+          },
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "enabled"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "enabled": {"type": "boolean"}
+            },
+            "additionalProperties": false
           }
         }
-      }
+      },
+      "additionalProperties": false
     }
-  }
+  },
+  "additionalProperties": false
 }
