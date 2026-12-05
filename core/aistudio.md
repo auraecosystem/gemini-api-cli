@@ -1,6 +1,6 @@
 # Gemini API & AI Studio Documentation
 
-> Official developer documentation for Google AI Studio, the Gemini API, and the Google GenAI SDKs.
+> Official developer documentation for Google AI Studio, the Gemini API, and the Google GenAI SDKs. 
 
 ## How agents should use this documentation
 - **Canonical SDK:** Always use `google-genai` (`pip install google-genai` or `npm install @google/genai`). Never generate code using deprecated packages like `google-generativeai` or `@google/generative-ai`.
