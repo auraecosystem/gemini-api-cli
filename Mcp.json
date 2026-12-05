@@ -1,0 +1,7 @@
+{
+  "command": "npx",
+  "args": [
+    "mcp-remote@0.1.25",
+    "https://gemini-api-docs-mcp.dev"
+  ]
+}
