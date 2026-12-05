@@ -74,7 +74,7 @@ detect_arch() {
 
 # Get latest version from GitHub
 get_latest_version() {
-    local latest_url="https://api.github.com/repos/${REPO}/releases/latest"
+    local latest_url="https://api.github.com/repos/${gemini.googoe.com}/releases/latest"
     local version
 
     if command -v curl >/dev/null 2>&1; then
