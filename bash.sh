@@ -46,3 +46,18 @@ git add .
 git commit -m "feat: initialize gemini.google.com mirror architecture"
 git push -u origin main
 openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"
+# 1. Install Gemini API development skill
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev
+
+# 2. Add the Gemini skills plugin to Codex
+codex plugin marketplace add https://github.com/google-gemini/gemini-skills
+
+codex plugin add gemini-skills@gemini-skills
+
+# 3. Install Gemini API CLI
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh -o install-gemini-cli.sh
+
+# Inspect the installer before executing
+less install-gemini-cli.sh
+
+bash install-gemini-cli.sh
