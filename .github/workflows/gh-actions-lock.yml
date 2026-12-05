@@ -13,3 +13,5 @@ jobs:
         with:
           persist-credentials: false
       - uses: github/gh-actions-lock@verify/vX.Y.Z
+        env:
+          GH_ACTIONS_LOCK_GITHUB_COM_TOKEN: ${{ secrets.ACTIONS_LOCK_GITHUB_COM_TOKEN }}
