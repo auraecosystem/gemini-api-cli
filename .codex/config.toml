@@ -1,1 +1,3 @@
-
+[mcp_servers.gemini-docs]
+url = "https://gemini-api-docs-mcp.dev"
+enabled = true
