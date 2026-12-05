@@ -1,8 +1,4 @@
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python scripts/validate_schemas.py
-uvicorn src.orchestrator.router:app --host 127.0.0.1 --port 8080
+# bash run install 
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
