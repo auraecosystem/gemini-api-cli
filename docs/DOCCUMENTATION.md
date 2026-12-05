@@ -15,7 +15,7 @@
 - [Gemini API plugin](https://github.com/google-gemini/gemini-skills): Bundled plugin with skills, subagents, and hooks for Claude Code and Antigravity.
 - [Gemini Docs MCP server](https://gemini-api-docs-mcp.dev): Model Context Protocol server providing live documentation search (`npx add-mcp "https://gemini-api-docs-mcp.dev"`).
 
-## Get started
+## Get started 
 - [Overview](https://aistudio.google.com/docs.md): Build apps and agents with Gemini, Gemini Decision 1, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
 - [Overview (generateContent)](https://aistudio.google.com/docs.md?generate-content=true): Build apps and agents with Gemini, Gemini Decision 1, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
 - [Get started](https://aistudio.google.com/docs/get-started.md): Get started with the Gemini API for Developers using the Interactions API
